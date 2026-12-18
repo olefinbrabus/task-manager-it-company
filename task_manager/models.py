@@ -30,6 +30,10 @@ class Task(models.Model):
         choices=Priority.choices,
         default=Priority.MEDIUM,
     )
+    task_type = models.ForeignKey(
+        TaskType,
+        on_delete=models.CASCADE,
+        related_name="tasks")
     assignees = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         related_name="assigned_tasks",
