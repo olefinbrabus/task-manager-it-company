@@ -1,8 +1,17 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-from django.urls import reverse
 
 from config import settings
+
+
+class TaskType(models.Model):
+    name = models.CharField(max_length=255)
+
+    class Meta:
+        ordering = ("name",)
+
+    def __str__(self):
+        return self.name
 
 
 class Task(models.Model):
@@ -21,26 +30,16 @@ class Task(models.Model):
         choices=Priority.choices,
         default=Priority.MEDIUM,
     )
+    assignees = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name="assigned_tasks",
+    )
 
     class Meta:
         ordering = ("is_completed", "priority", "deadline", "name")
 
-
-
-class TaskType(models.Model):
-    name = models.CharField(max_length=255)
-
-    class Meta:
-        ordering = ("name",)
-
     def __str__(self):
-        return self.name
-
-
-class Worker(AbstractUser):
-
-    class Meta:
-        ordering = ("username",)
+        return f"{self.name}, deadline: {self.deadline} ({self.get_priority_display()})"
 
 
 class Position(models.Model):
@@ -51,3 +50,13 @@ class Position(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class Worker(AbstractUser):
+    position = models.ForeignKey(Position, on_delete=models.CASCADE, related_name="workers")
+
+    class Meta:
+        ordering = ("username",)
+
+    def __str__(self):
+        return f"{self.username}, {self.position.name}: ({self.first_name} {self.last_name})"
