@@ -59,6 +59,8 @@ class Position(models.Model):
 class Worker(AbstractUser):
     position = models.ForeignKey(Position, on_delete=models.CASCADE, related_name="workers")
 
+    REQUIRED_FIELDS = ["username", "email", "position"]
+
     class Meta:
         ordering = ("username",)
 
