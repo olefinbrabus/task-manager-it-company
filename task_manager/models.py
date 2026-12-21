@@ -33,7 +33,8 @@ class Task(models.Model):
     task_type = models.ForeignKey(
         TaskType,
         on_delete=models.CASCADE,
-        related_name="tasks")
+        related_name="tasks",
+    )
     assignees = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         related_name="assigned_tasks",
@@ -57,12 +58,22 @@ class Position(models.Model):
 
 
 class Worker(AbstractUser):
-    position = models.ForeignKey(Position, on_delete=models.CASCADE, related_name="workers")
+    position = models.ForeignKey(
+        Position,
+        on_delete=models.SET_NULL,
+        related_name="workers",
+        blank=True,
+        null=True,
+    )
 
-    REQUIRED_FIELDS = ["username", "email", "position"]
+    REQUIRED_FIELDS = ["email"]
 
     class Meta:
         ordering = ("username",)
 
     def __str__(self):
-        return f"{self.username}, {self.position.name}: ({self.first_name} {self.last_name})"
+        return (
+            f"{self.username},"
+            f" {self.position.name if self.position else 'without position'}:"
+            f" ({self.first_name} {self.last_name})"
+        )
