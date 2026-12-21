@@ -13,7 +13,7 @@ class WorkerAdmin(UserAdmin):
     list_display = admin.ModelAdmin.list_display + ("position",)
     fieldsets = UserAdmin.fieldsets + (
         ("Additional info", {"fields": ("position",)}),
-        ("Tasks", {"fields": ("assigned_tasks",)})
+        ("Tasks", {"fields": ("assigned_tasks",)}),
     )
     add_fieldsets = UserAdmin.add_fieldsets + (
         (
@@ -25,19 +25,22 @@ class WorkerAdmin(UserAdmin):
                 )
             },
         ),
-        (
-            "Tasks",
-            {
-                "fields": ("assigned_tasks",)
-            }
-        )
+        ("Tasks", {"fields": ("assigned_tasks",)}),
     )
 
 
 @admin.register(Task)
 class TaskAdmin(admin.ModelAdmin):
     filter_horizontal = ("assignees",)
-    list_display = ("name", "is_completed", "priority", "deadline",)
+    list_display = (
+        "name",
+        "is_completed",
+        "priority",
+        "deadline",
+        "assignees__username",
+    )
+    list_filter = ("is_completed", "priority", "deadline", "assignees__username")
+    search_fields = ("name", "description", "assignees__username", "assignees__first_name")
 
 
 admin.site.register(Position)
