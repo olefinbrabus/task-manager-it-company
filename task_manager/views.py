@@ -1,3 +1,31 @@
+from django.contrib.auth import get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import QuerySet
+from django.http import HttpResponse, HttpRequest, Http404
+from django.http.response import HttpResponseRedirect
 from django.shortcuts import render
+from django.views import generic
+from django.views.generic import (
+    ListView,
+    DetailView,
+    CreateView,
+    UpdateView,
+    DeleteView,
+    TemplateView
+)
+from django.urls import reverse, reverse_lazy
 
-# Create your views here.
+from task_manager.models import Position, Task, TaskType
+
+
+class IndexView(TemplateView):
+    template_name = "task_manager/index.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["worker_count"] = get_user_model().objects.count()
+        context["positions_count"] = Position.objects.count()
+        context["tasks_count"] = Task.objects.filter(is_completed=True).count()
+        context["tasks_type_count"] = TaskType.objects.count()
+        return context
+
