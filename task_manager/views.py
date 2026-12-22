@@ -27,5 +27,8 @@ class IndexView(TemplateView):
         context["positions_count"] = Position.objects.count()
         context["tasks_count"] = Task.objects.filter(is_completed=True).count()
         context["tasks_type_count"] = TaskType.objects.count()
+        num_visits = self.request.session.get("num_visits", 0) + 1
+        self.request.session["num_visits"] = num_visits
+        context["num_visits"] = num_visits
         return context
 
