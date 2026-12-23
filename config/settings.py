@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     "crispy_bootstrap4",
 ]
 
+CRISPY_TEMPLATE_PACK = "bootstrap4"
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "debug_toolbar.middleware.DebugToolbarMiddleware",
@@ -130,5 +132,9 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+INTERNAL_IPS = ["127.0.0.1"]
+
+LOGIN_REDIRECT_URL = "/task_manager/login/"
 
 AUTH_USER_MODEL = "task_manager.Worker"

@@ -1,0 +1,60 @@
+{% extends "layouts/base-auth.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+  <section class="container mt-8 mb-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+        <div class="card shadow-lg border-radius-xl">
+          <!-- Header -->
+          <div class="card-header text-center pt-4 pb-2">
+            <h4 class="font-weight-bolder mb-1">
+              {% if object %}
+                Edit position
+              {% else %}
+                Create position
+              {% endif %}
+            </h4>
+            <p class="text-secondary text-sm mb-0">
+              {% if object %}
+                Update position details
+              {% else %}
+                Add a new company position
+              {% endif %}
+            </p>
+          </div>
+          <!-- Form -->
+          <div class="card-body p-4">
+            <form method="post">
+              {% csrf_token %}
+              <div class="mb-4">
+                {{ form|crispy }}
+              </div>
+              <!-- Buttons -->
+              <div class="d-flex justify-content-between
+                          align-items-center gap-2">
+                <a href="{% url 'task_manager:position-list' %}"
+                   class="btn btn-outline-secondary mb-0">
+                  Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn bg-gradient-primary mb-0">
+
+                  {% if object %}
+                    <i class="fas fa-check me-2"></i>
+                    Save changes
+                  {% else %}
+                    <i class="fas fa-plus me-2"></i>
+                    Create position
+                  {% endif %}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

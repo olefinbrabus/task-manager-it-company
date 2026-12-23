@@ -15,6 +15,7 @@ from django.views.generic import (
 )
 from django.urls import reverse, reverse_lazy
 
+from task_manager.forms import PositionForm
 from task_manager.models import Position, Task, TaskType
 
 
@@ -35,9 +36,20 @@ class IndexView(TemplateView):
 
 class PositionListView(LoginRequiredMixin, ListView):
     model = Position
-    queryset = Position.objects.select_related("workers")
     paginate_by = 5
-
-
     template_name = "task_manager/position_list.html"
+
+
+class PositionCreateView(LoginRequiredMixin, CreateView):
+    model = Position
+    form_class = PositionForm
+    template_name = "task_manager/position_form.html"
+    success_url = reverse_lazy("task_manager:position-list")
+
+
+class PositionUpdateView(LoginRequiredMixin, UpdateView):
+    model = Position
+    form_class = PositionForm
+    template_name = "task_manager/position_form.html"
+    success_url = reverse_lazy("task_manager:position-list")
 
