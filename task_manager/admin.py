@@ -9,11 +9,9 @@ User = get_user_model()
 
 @admin.register(User)
 class WorkerAdmin(UserAdmin):
-    # filter_horizontal = ("assigned_tasks",)
-    list_display = admin.ModelAdmin.list_display + ("position",)
+    list_display = UserAdmin.list_display + ("position",)
     fieldsets = UserAdmin.fieldsets + (
         ("Additional info", {"fields": ("position",)}),
-        ("Tasks", {"fields": ("assigned_tasks",)}),
     )
     add_fieldsets = UserAdmin.add_fieldsets + (
         (
@@ -22,10 +20,10 @@ class WorkerAdmin(UserAdmin):
                 "fields": (
                     "first_name",
                     "last_name",
+                    "position",
                 )
             },
         ),
-        ("Tasks", {"fields": ("assigned_tasks",)}),
     )
 
 
