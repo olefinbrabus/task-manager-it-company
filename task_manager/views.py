@@ -53,3 +53,14 @@ class PositionUpdateView(LoginRequiredMixin, UpdateView):
     template_name = "task_manager/position_form.html"
     success_url = reverse_lazy("task_manager:position-list")
 
+
+class PositionDeleteView(LoginRequiredMixin, DeleteView):
+    model = Position
+    template_name = "task_manager/position_confirm_delete.html"
+    success_url = reverse_lazy("task_manager:position-list")
+
+
+class TaskListView(LoginRequiredMixin, ListView):
+    model = Task
+    paginate_by = 2
+    template_name = "task_manager/task_list.html"

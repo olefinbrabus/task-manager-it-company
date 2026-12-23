@@ -4,7 +4,7 @@ from task_manager.views import (
     IndexView,
     PositionCreateView,
     PositionListView,
-    PositionUpdateView,
+    PositionUpdateView, PositionDeleteView,
 )
 
 app_name = "task_manager"
@@ -47,11 +47,11 @@ urlpatterns = [
         PositionUpdateView.as_view(),
         name="position-update",
     ),
-    # path(
-    #     "position/<int:pk>/delete",
-    #     PositionDeleteView.as_view(),
-    #     name="position-delete"
-    # ),
+    path(
+        "position/<int:pk>/delete",
+        PositionDeleteView.as_view(),
+        name="position-delete"
+    ),
     # path("worker/", TaskListView.as_view(), name="worker-list"),
     # path("worker/<int:pk>/", TaskDetailView.as_view(), name="worker-detail"),
     # path("worker/create/", TaskCreateView.as_view(), name="worker-create"),
