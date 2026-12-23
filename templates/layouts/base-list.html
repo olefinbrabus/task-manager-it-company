@@ -1,0 +1,53 @@
+{% extends "layouts/base-auth.html" %}
+
+{% block content %}
+  <div class="container mt-8 mb-5">
+
+    <h3 class="font-weight-bolder">
+      {% block page_title %}{% endblock %}
+    </h3>
+
+    <p class="text-secondary mb-4">
+      {% block page_description %}{% endblock %}
+    </p>
+
+    <div class="card shadow-lg border-radius-xl">
+
+      <div class="card-header d-flex justify-content-between
+                  align-items-center flex-wrap gap-2">
+
+        <h5 class="mb-0">
+          {% block table_title %}{% endblock %}
+        </h5>
+
+        {% block create_button %}{% endblock %}
+
+      </div>
+
+      <div class="card-body px-0 pt-0 pb-2">
+        <div class="table-responsive">
+
+          <table class="table align-items-center mb-0">
+
+            <thead>
+              {% block table_head %}{% endblock %}
+            </thead>
+
+            <tbody>
+              {% block table_body %}{% endblock %}
+            </tbody>
+
+          </table>
+
+        </div>
+      </div>
+
+      {% if is_paginated %}
+        <div class="card-footer">
+          {% include "includes/pagination.html" %}
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+{% endblock %}

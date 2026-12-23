@@ -1,0 +1,58 @@
+{% extends "layouts/base-list.html" %}
+
+{% block page_title %}Positions{% endblock %}
+
+{% block page_description %}
+  Manage your company positions
+{% endblock %}
+
+{% block table_title %}
+  Company positions
+{% endblock %}
+
+{% block create_button %}
+  <a href="#" class="btn bg-gradient-primary mb-0">
+    <i class="fas fa-plus me-2"></i>
+    Add position
+  </a>
+{% endblock %}
+
+{% block table_head %}
+  <tr>
+    <th>Position</th>
+    <th class="text-center">Workers</th>
+    <th class="text-end pe-4">Actions</th>
+  </tr>
+{% endblock %}
+
+{% block table_body %}
+  {% for position in position_list %}
+    <tr>
+      <td class="ps-4">
+        <i class="fas fa-briefcase text-primary me-2"></i>
+        {{ position.name }}
+      </td>
+
+      <td class="text-center">
+        <span class="badge bg-gradient-info">
+          {{ position.worker_count }}
+        </span>
+      </td>
+
+      <td class="text-end pe-4">
+        <a href="#" class="text-secondary me-3" aria-label="Edit">
+          <i class="fas fa-pen"></i>
+        </a>
+        <a href="#" class="text-danger" aria-label="Delete">
+          <i class="fas fa-trash"></i>
+        </a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="3" class="text-center py-4">
+        No positions found
+      </td>
+    </tr>
+  {% endfor %}
+{% endblock %}

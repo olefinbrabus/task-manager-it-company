@@ -32,3 +32,12 @@ class IndexView(TemplateView):
         context["num_visits"] = num_visits
         return context
 
+
+class PositionListView(LoginRequiredMixin, ListView):
+    model = Position
+    queryset = Position.objects.select_related("workers")
+    paginate_by = 5
+
+
+    template_name = "task_manager/position_list.html"
+

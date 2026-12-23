@@ -2,6 +2,7 @@ from django.urls import path
 
 from task_manager.views import (
     IndexView,
+    PositionListView,
 )
 
 app_name = "task_manager"
@@ -37,7 +38,7 @@ urlpatterns = [
     #     TaskDeleteView.as_view(),
     #     name="task-delete"
     # ),
-    # path("position/", PositionListView.as_view(), name="position-list"),
+    path("position/", PositionListView.as_view(), name="position-list"),
     # path(
     #     "position/create/",
     #     PositionCreateView.as_view(),
