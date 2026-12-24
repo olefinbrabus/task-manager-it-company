@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import QuerySet
+from django.db.models import QuerySet, Prefetch
 from django.http import HttpResponse, HttpRequest, Http404
 from django.http.response import HttpResponseRedirect
 from django.shortcuts import render
@@ -15,8 +15,10 @@ from django.views.generic import (
 )
 from django.urls import reverse, reverse_lazy
 
-from task_manager.forms import PositionForm
+from task_manager.forms import PositionForm, TaskForm
 from task_manager.models import Position, Task, TaskType
+
+User = get_user_model()
 
 
 class IndexView(TemplateView):
@@ -24,7 +26,7 @@ class IndexView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["worker_count"] = get_user_model().objects.count()
+        context["worker_count"] = User.objects.count()
         context["positions_count"] = Position.objects.count()
         context["tasks_count"] = Task.objects.filter(is_completed=True).count()
         context["tasks_type_count"] = TaskType.objects.count()
@@ -63,4 +65,19 @@ class PositionDeleteView(LoginRequiredMixin, DeleteView):
 class TaskListView(LoginRequiredMixin, ListView):
     model = Task
     paginate_by = 2
+    queryset = Task.objects.select_related(
+        "task_type"
+    ).prefetch_related("assignees")
     template_name = "task_manager/task_list.html"
+
+class TaskDetailView(LoginRequiredMixin, DetailView):
+    model = Task
+    template_name = "task_manager/task_detail.html"
+    queryset = Task.objects.select_related(
+        "task_type"
+    ).prefetch_related("assignees")
+
+
+class TaskCreateView(LoginRequiredMixin, CreateView):
+    model = Task
+    form_class = TaskForm

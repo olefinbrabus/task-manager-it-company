@@ -1,0 +1,75 @@
+{% extends "layouts/base-list.html" %}
+
+{% block page_title %}Positions{% endblock %}
+
+{% block page_description %}
+  Manage your company positions
+{% endblock %}
+
+{% block table_title %}
+  Company positions
+{% endblock %}
+
+{% block create_button %}
+  <a href="#" class="btn bg-gradient-primary mb-0">
+    <i class="fas fa-plus me-2"></i>
+    Add task
+  </a>
+{% endblock %}
+
+{% block table_head %}
+  <tr>
+    <th>Position</th>
+    <th>Is complete</th>
+    <th>Deadline</th>
+    <th>Task type</th>
+    <th class="text-end pe-4">Actions</th>
+  </tr>
+{% endblock %}
+
+{% block table_body %}
+  {% for task in task_list %}
+
+    <tr>
+      <td class="ps-4">
+        <a href="{% url 'task_manager:task-detail' task.id %}">
+          <i class="fas fa-briefcase text-primary me-2"></i>
+          {{ task.name }}
+        </a>
+      </td>
+      <td>
+        {% if task.is_completed %}
+          <span class="badge bg-gradient-success me-2">
+              Completed
+            </span>
+        {% else %}
+          <span class="badge bg-gradient-info me-2">
+              In progress
+            </span>
+        {% endif %}
+      </td>
+      <td>
+        {{ task.deadline }}
+      </td>
+      <td>
+        {{ task.task_type.name }}
+      </td>
+
+      <td class="text-end pe-4">
+        <a href="#"
+           class="text-secondary me-3" aria-label="Edit">
+          <i class="fas fa-pen"></i>
+        </a>
+        <a href="#" class="text-danger" aria-label="Delete">
+          <i class="fas fa-trash"></i>
+        </a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="3" class="text-center py-4">
+        No positions found
+      </td>
+    </tr>
+  {% endfor %}
+{% endblock %}
